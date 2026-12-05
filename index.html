@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>HMO, Hostel & Student Housing Move-In & Operations Checklist (Free & Interactive)</title>
+  <meta name="description" content="A free, interactive move-in, room turnover, and operations checklist for HMO landlords, student housing managers, hostels, and co-living operators. Filter by property type, track progress, and print or save as PDF. By PulseHub." />
+  <meta name="author" content="PulseHub" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#141414" />
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="apple-icon.png" />
+
+  <!-- Canonical (update to your live GitHub Pages URL) -->
+  <link rel="canonical" href="https://your-username.github.io/roomops-checklists/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Complete Resident Move-In & Room Turnover Checklist" />
+  <meta property="og:description" content="Free interactive onboarding and compliance checklist for HMO, student housing, hostel, and co-living operators. Track progress, filter by property type, print or save as PDF. Built by PulseHub." />
+  <meta property="og:url" content="https://your-username.github.io/roomops-checklists/" />
+  <meta property="og:site_name" content="RoomOps Checklists by PulseHub" />
+  <meta property="og:image" content="https://your-username.github.io/roomops-checklists/assets/logo.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Complete Resident Move-In & Room Turnover Checklist" />
+  <meta name="twitter:description" content="Free interactive onboarding and compliance checklist for HMO, student housing, hostel, and co-living operators. By PulseHub." />
+  <meta name="twitter:image" content="https://your-username.github.io/roomops-checklists/assets/logo.png" />
+
+  <!-- JSON-LD: WebApplication + ItemList (HowTo rich results were deprecated by Google in 2023) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "RoomOps Move-In & Operations Checklist",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires JavaScript",
+        "url": "https://your-username.github.io/roomops-checklists/",
+        "description": "A free, interactive move-in, room turnover, and operations checklist for HMO landlords, student housing managers, hostels, and co-living operators.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "PulseHub",
+          "url": "https://www.yourpulse.io",
+          "logo": "https://your-username.github.io/roomops-checklists/assets/logo.png"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "name": "Resident Move-In & Room Turnover Checklist",
+        "description": "A complete, four-phase operational checklist to onboard a resident and turn over a room in shared accommodation — from pre-arrival verification through ongoing monthly operations.",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pre-Arrival & Verification",
+            "description": "Verify identity and eligibility documents, confirm the security deposit, sign the accommodation agreement and house rules, and assign a specific room and bed in the occupancy roster.",
+            "url": "https://your-username.github.io/roomops-checklists/#phase-1"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Room Inspection & Inventory",
+            "description": "Photograph the room condition, test locks and access, check furniture and HVAC, and record initial utility meter readings.",
+            "url": "https://your-username.github.io/roomops-checklists/#phase-2"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Day-One Resident Onboarding",
+            "description": "Share Wi-Fi and emergency contacts, explain rent and payment policies, and introduce shared-space schedules.",
+            "url": "https://your-username.github.io/roomops-checklists/#phase-3"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "Ongoing Monthly Operations",
+            "description": "Send automated rent reminders, reconcile collected rent against overdue balances, and allocate shared utility bills per occupied bed.",
+            "url": "https://your-username.github.io/roomops-checklists/#phase-4"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Tailwind CSS via CDN (zero build step) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // PulseHub brand palette
+            brand: {
+              50:  '#fdf6ec',
+              100: '#fae8cf',
+              200: '#f4cd98',
+              300: '#efb264',
+              400: '#f07a1a',
+              500: '#d95800',  // primary — matches site --primary oklch(0.62 0.18 45) / "Start Free Trial" button
+              600: '#bd4c00',
+              700: '#a4521a',
+              800: '#83431b',
+              900: '#6b3818'
+            },
+            ink: '#141414'      // near-black logo background
+          },
+          fontFamily: {
+            sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #fbfaf8; }
+
+    /* Smooth progress bar */
+    #progress-bar-fill { transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+
+    /* Crisp custom checkbox */
+    .task-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 1.4rem;
+      height: 1.4rem;
+      border: 2px solid #cbd5e1;
+      border-radius: 0.375rem;
+      background-color: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      position: relative;
+      transition: all 0.15s ease;
+    }
+    .task-checkbox:hover { border-color: #d95800; }
+    .task-checkbox:checked {
+      background-color: #d95800;
+      border-color: #d95800;
+    }
+    .task-checkbox:checked::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid #fff;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+    .task-checkbox:focus-visible {
+      outline: 2px solid #d95800;
+      outline-offset: 2px;
+    }
+    .task-label { transition: color 0.15s ease, opacity 0.15s ease; }
+    .task-checkbox:checked + .task-label {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    /* Print styles */
+    @media print {
+      @page { margin: 1.5cm; }
+      body { background: #fff !important; font-size: 12px; }
+      .no-print { display: none !important; }
+      .print-break-inside-avoid { break-inside: avoid; }
+      header, .hero-actions, nav, footer, #guide { display: none !important; }
+      .task-checkbox {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border: 1.5px solid #333 !important;
+      }
+      .task-checkbox:checked { background-color: #333 !important; border-color: #333 !important; }
+      .phase-card {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        page-break-inside: avoid;
+      }
+      .hidden-by-filter { display: none !important; }
+      #print-header { display: block !important; }
+    }
+    #print-header { display: none; }
+  </style>
+</head>
+
+<body class="text-slate-800 antialiased">
+
+  <!-- ============ HEADER / NAVBAR ============ -->
+  <header class="no-print sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo.png" alt="PulseHub logo" width="40" height="40" class="h-10 w-10 rounded-lg" />
+        <div>
+          <p class="text-lg font-bold tracking-tight text-slate-900 leading-none">RoomOps Checklists</p>
+          <p class="text-xs text-slate-500 mt-0.5">Open-Source Standards by PulseHub</p>
+        </div>
+      </div>
+      <a href="https://www.yourpulse.io" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-600">
+        Automate with PulseHub
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-5">
+
+    <!-- ============ HERO ============ -->
+    <section class="pt-12 pb-8">
+      <span class="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-700">Free &middot; Interactive &middot; No Sign-Up</span>
+      <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
+        The Complete Resident Move-In &amp; Room Turnover Checklist
+      </h1>
+      <p class="mt-4 max-w-2xl text-lg text-slate-600">
+        A free, interactive onboarding and compliance checklist for HMO landlords, student housing managers, hostels, and co-living operators.
+      </p>
+    </section>
+
+    <!-- ============ ACTION BAR ============ -->
+    <section class="hero-actions no-print mb-10 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <!-- Progress -->
+      <div class="mb-5">
+        <div class="mb-2 flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-700">Checklist progress</span>
+          <span id="progress-text" class="text-sm font-bold text-brand-600">0% Completed</span>
+        </div>
+        <div class="h-3 w-full overflow-hidden rounded-full bg-slate-100">
+          <div id="progress-bar-fill" class="h-full rounded-full bg-brand-500" style="width: 0%"></div>
+        </div>
+        <p id="progress-count" class="mt-1.5 text-xs text-slate-500">0 of 0 tasks complete</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex-1">
+          <label for="property-filter" class="mb-1.5 block text-sm font-medium text-slate-700">Filter by property type</label>
+          <select id="property-filter"
+                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500 sm:w-64">
+            <option value="all">All Properties</option>
+            <option value="hmo">HMO / Shared House</option>
+            <option value="student">Student Housing / Dormitory</option>
+            <option value="hostel">Hostel / Co-Living</option>
+          </select>
+        </div>
+        <div class="flex gap-3">
+          <button id="reset-btn" type="button"
+                  class="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
+            Reset Checklist
+          </button>
+          <button id="print-btn" type="button"
+                  class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-black">
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Print-only header -->
+    <div id="print-header" class="mb-6">
+      <h2 class="text-2xl font-bold text-slate-900">Resident Move-In &amp; Room Turnover Checklist</h2>
+      <p class="text-sm text-slate-500">RoomOps Checklists &mdash; Open-Source Standards by PulseHub &middot; www.yourpulse.io</p>
+    </div>
+
+    <!-- ============ CHECKLIST ============ -->
+    <section id="checklist" class="space-y-6">
+
+      <!-- PHASE 1 -->
+      <article id="phase-1" class="phase-card print-break-inside-avoid rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white">1</span>
+          <h2 class="text-xl font-bold text-slate-900">Phase 1: Pre-Arrival &amp; Verification</h2>
+        </div>
+        <ul class="space-y-3" data-phase="1"></ul>
+      </article>
+
+      <!-- PHASE 2 -->
+      <article id="phase-2" class="phase-card print-break-inside-avoid rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white">2</span>
+          <h2 class="text-xl font-bold text-slate-900">Phase 2: Room Inspection &amp; Inventory</h2>
+        </div>
+        <ul class="space-y-3" data-phase="2"></ul>
+      </article>
+
+      <!-- PHASE 3 -->
+      <article id="phase-3" class="phase-card print-break-inside-avoid rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white">3</span>
+          <h2 class="text-xl font-bold text-slate-900">Phase 3: Day-One Resident Onboarding</h2>
+        </div>
+        <ul class="space-y-3" data-phase="3"></ul>
+      </article>
+
+      <!-- PHASE 4 -->
+      <article id="phase-4" class="phase-card print-break-inside-avoid rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white">4</span>
+          <h2 class="text-xl font-bold text-slate-900">Phase 4: Ongoing Monthly Operations</h2>
+        </div>
+        <ul class="space-y-3" data-phase="4"></ul>
+      </article>
+
+    </section>
+
+    <!-- ============ EDUCATIONAL GUIDE ============ -->
+    <section id="guide" class="no-print mt-16 border-t border-slate-200 pt-12">
+      <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Why Paper Checklists Break Down at 10+ Rooms</h2>
+      <p class="mt-3 max-w-3xl text-slate-600">
+        A printed checklist works fine for a single house share. But as room-based operators scale across floors, buildings, and cities, the humble clipboard quietly becomes the biggest source of lost deposits, missed rent, and compliance gaps. Here is where manual processes start to fail &mdash; and how scaling operators move to centralized systems.
+      </p>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="text-lg font-semibold text-slate-900">Tracking Full Resident Timelines</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            A paper form captures move-in day, then disappears into a drawer. It cannot tell you what a resident reported in month three, when their contract renews, or what happened at move-out. Centralized
+            <a href="https://www.yourpulse.io/features" class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800">resident record and timeline tracking</a>
+            keeps every interaction, document, and inspection attached to the person &mdash; not scattered across folders.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="text-lg font-semibold text-slate-900">Preventing Missed Rent &amp; Deposit Disputes</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Chasing rent by memory and defending deposit deductions with loose photos is how money and goodwill leak away. Moving to
+            <a href="https://www.yourpulse.io/blog/tenant-deposit-management" class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800">automated rent and deposit management</a>
+            means reminders fire on schedule, part-payments and arrears reconcile themselves, and every deposit has a timestamped audit trail behind it.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="text-lg font-semibold text-slate-900">Multi-Property Visibility</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Ten rooms in one building is manageable. Fifty beds across six properties on separate spreadsheets is not. Purpose-built
+            <a href="https://www.yourpulse.io/property-management-software-for-shared-housing" class="font-medium text-brand-700 underline decoration-brand-300 underline-offset-2 hover:text-brand-800">multi-property accommodation software</a>
+            gives you a single live view of occupancy, revenue, costs, and profit across your whole portfolio instead of stitching the picture together by hand.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 rounded-2xl bg-ink p-8 text-center">
+        <h3 class="text-xl font-bold text-white">Ready to retire the clipboard?</h3>
+        <p class="mx-auto mt-2 max-w-xl text-sm text-slate-300">PulseHub turns these manual checklists into automated workflows for HMO, student housing, hostel, and co-living operators &mdash; rooms, residents, rent, and occupancy in one place. 14-day free trial, no card required.</p>
+        <a href="https://www.yourpulse.io" target="_blank" rel="noopener noreferrer"
+           class="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-brand-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-400">
+          Automate with PulseHub <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="no-print mt-16 border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-5xl px-5 py-10">
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div class="flex items-start gap-3 max-w-sm">
+          <img src="assets/logo.png" alt="PulseHub logo" width="36" height="36" class="h-9 w-9 rounded-lg" />
+          <p class="text-sm text-slate-600">
+            Built as a free community resource for room-based operators by PulseHub.
+          </p>
+        </div>
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          <a href="https://www.yourpulse.io/features" class="font-medium text-slate-700 hover:text-brand-700">PulseHub Platform</a>
+          <a href="https://www.yourpulse.io/uk-hmo-management-software" class="font-medium text-slate-700 hover:text-brand-700">HMO &amp; Shared Housing</a>
+          <a href="https://www.yourpulse.io/hostel-management-software" class="font-medium text-slate-700 hover:text-brand-700">Hostel Management</a>
+          <a href="https://www.yourpulse.io/pricing" class="font-medium text-slate-700 hover:text-brand-700">Pricing</a>
+        </nav>
+      </div>
+      <p class="mt-8 text-xs text-slate-400">&copy; <span id="year"></span> RoomOps Checklists by PulseHub. An open-source operational standard &mdash; free to use and print.</p>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "roomops-checklist-v1";
+
+      // Task data. "types" controls which property-type filters show each task.
+      var ALL = ["hmo", "student", "hostel"];
+      var TASKS = {
+        1: [
+          { id: "p1-1", text: "Verify government ID, student enrollment, or employment documents", types: ALL },
+          { id: "p1-2", text: "Confirm security deposit receipt and record refundable balance", types: ALL },
+          { id: "p1-3", text: "Sign accommodation agreement and house rules acknowledgment", types: ALL },
+          { id: "p1-4", text: "Assign specific room and bed number in occupancy roster", types: ALL }
+        ],
+        2: [
+          { id: "p2-1", text: "Document room condition with timestamped move-in photos", types: ALL },
+          { id: "p2-2", text: "Test locks, keys, access cards, or smart lock PIN codes", types: ALL },
+          { id: "p2-3", text: "Check mattress, furniture, lighting, and HVAC/heating functionality", types: ALL },
+          { id: "p2-4", text: "Record initial electric, gas, and water meter readings for utility allocation", types: ALL }
+        ],
+        3: [
+          { id: "p3-1", text: "Share Wi-Fi credentials, emergency contacts, and maintenance request process", types: ALL },
+          { id: "p3-2", text: "Explain rent due dates, late fee policies, and accepted payment methods", types: ALL },
+          { id: "p3-3", text: "Introduce shared kitchen, laundry, and common-area cleaning schedules", types: ALL }
+        ],
+        4: [
+          { id: "p4-1", text: "Send automated rent reminders 3 days before due date", types: ALL },
+          { id: "p4-2", text: "Reconcile collected rent vs. overdue balances", types: ALL },
+          { id: "p4-3", text: "Split and allocate shared monthly utility bills per occupied bed", types: ALL }
+        ]
+      };
+
+      // ---- State persistence ----
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+      function saveState(state) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      var state = loadState();
+
+      // ---- Render tasks ----
+      function render() {
+        Object.keys(TASKS).forEach(function (phase) {
+          var ul = document.querySelector('ul[data-phase="' + phase + '"]');
+          if (!ul) return;
+          ul.innerHTML = "";
+          TASKS[phase].forEach(function (task) {
+            var li = document.createElement("li");
+            li.className = "flex items-start gap-3 task-item";
+            li.setAttribute("data-types", task.types.join(","));
+
+            var input = document.createElement("input");
+            input.type = "checkbox";
+            input.className = "task-checkbox mt-0.5";
+            input.id = task.id;
+            input.checked = !!state[task.id];
+
+            var label = document.createElement("label");
+            label.className = "task-label text-slate-700 leading-snug cursor-pointer";
+            label.setAttribute("for", task.id);
+            label.textContent = task.text;
+
+            input.addEventListener("change", function () {
+              state[task.id] = input.checked;
+              saveState(state);
+              updateProgress();
+            });
+
+            li.appendChild(input);
+            li.appendChild(label);
+            ul.appendChild(li);
+          });
+        });
+      }
+
+      // ---- Progress ----
+      function visibleCheckboxes() {
+        return Array.prototype.filter.call(
+          document.querySelectorAll(".task-item"),
+          function (li) { return !li.classList.contains("hidden-by-filter"); }
+        ).map(function (li) { return li.querySelector(".task-checkbox"); });
+      }
+
+      function updateProgress() {
+        var boxes = visibleCheckboxes();
+        var total = boxes.length;
+        var done = boxes.filter(function (b) { return b.checked; }).length;
+        var pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+        document.getElementById("progress-bar-fill").style.width = pct + "%";
+        document.getElementById("progress-text").textContent = pct + "% Completed";
+        document.getElementById("progress-count").textContent = done + " of " + total + " tasks complete";
+      }
+
+      // ---- Filter ----
+      function applyFilter(type) {
+        document.querySelectorAll(".task-item").forEach(function (li) {
+          var types = (li.getAttribute("data-types") || "").split(",");
+          var show = type === "all" || types.indexOf(type) !== -1;
+          li.classList.toggle("hidden-by-filter", !show);
+          li.classList.toggle("hidden", !show);
+        });
+        document.querySelectorAll(".phase-card").forEach(function (card) {
+          var anyVisible = card.querySelectorAll(".task-item:not(.hidden-by-filter)").length > 0;
+          card.classList.toggle("hidden", !anyVisible);
+        });
+        updateProgress();
+      }
+
+      // ---- Controls ----
+      document.getElementById("property-filter").addEventListener("change", function (e) {
+        applyFilter(e.target.value);
+      });
+
+      document.getElementById("reset-btn").addEventListener("click", function () {
+        if (!confirm("Reset the checklist? This will uncheck every task.")) return;
+        state = {};
+        saveState(state);
+        document.querySelectorAll(".task-checkbox").forEach(function (b) { b.checked = false; });
+        updateProgress();
+      });
+
+      document.getElementById("print-btn").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // ---- Init ----
+      render();
+      applyFilter("all");
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
