@@ -8,7 +8,7 @@
 
 A free, interactive **HMO, Hostel & Student Housing Move-In & Operations Checklist** for property managers, dormitory operators, and co-living landlords. Check off tasks, filter by property type, and print or export a clean resident onboarding checklist — no sign-up, no backend, no tracking.
 
-🔗 **Live site:** https://your-username.github.io/roomops-checklists/
+🔗 **Live site:** https://yourpulse-io.github.io/pulse-free-tools/
 🚀 **Automate it:** [PulseHub](https://www.yourpulse.io) — accommodation management software that turns manual checklists into automated workflows. 14-day free trial, no card required.
 
 ---
@@ -60,9 +60,10 @@ This repo is GitHub Pages ready — it works out of the box with no configuratio
 2. In your repository, go to **Settings → Pages**.
 3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
 4. Select branch **`main`** and folder **`/ (root)`**, then **Save**.
-5. Your site goes live at `https://<your-username>.github.io/<repo-name>/`.
+5. Leave the **Custom domain** field empty (don't set the apex `yourpulse.io` here — that's the Vercel marketing site; use a subdomain like `checklists.yourpulse.io` if you ever want a branded URL).
+6. The site goes live at **https://yourpulse-io.github.io/pulse-free-tools/**.
 
-After deploying, update the canonical URL, OpenGraph URLs, and schema `url` values in `index.html` (search for `your-username.github.io`) to match your live address.
+The canonical, OpenGraph, and schema `url` values in `index.html` are already set to that live address. If the repo is renamed or a custom domain is added, update them to match.
 
 ## Local preview
 
